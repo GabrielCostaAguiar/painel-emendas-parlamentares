@@ -14,8 +14,12 @@ library(scales)
 library(formattable)
 library(gargle)
 
-Sys.setenv(http_proxy = "http://USUARIO:SENHA_REMOVIDA@proxycamg.prodemge.gov.br:8080")
-Sys.setenv(https_proxy = "http://USUARIO:SENHA_REMOVIDA@proxycamg.prodemge.gov.br:8080")
+# Carrega variáveis de ambiente do arquivo .env na raiz do projeto
+# Nunca exponha credenciais diretamente no código — defina-as no .env
+if (file.exists(".env")) readRenviron(".env")
+
+if (nchar(Sys.getenv("HTTP_PROXY"))  > 0) Sys.setenv(http_proxy  = Sys.getenv("HTTP_PROXY"))
+if (nchar(Sys.getenv("HTTPS_PROXY")) > 0) Sys.setenv(https_proxy = Sys.getenv("HTTPS_PROXY"))
 
 
 setwd <- "C:\\Users\\M1578465\\Desktop\\API TEs"

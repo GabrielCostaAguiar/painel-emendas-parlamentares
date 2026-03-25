@@ -2,6 +2,7 @@
 # Credenciais e variáveis de ambiente
 # =============================================================================
 .env
+replacements.txt
 
 # =============================================================================
 # Dados (arquivos grandes e/ou sensíveis — não versionados)
